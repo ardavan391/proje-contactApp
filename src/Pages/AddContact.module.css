@@ -1,0 +1,78 @@
+.inputs {
+  background-color: antiquewhite;
+  color: rgb(92, 89, 89);
+  width: 800px;
+}
+.input {
+  /* background-color: rgb(201, 194, 194); */
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+}
+.input h4 {
+  width: 25%;
+  text-align: right;
+}
+.input input {
+  width: 70%;
+  height: 30px;
+  box-sizing: border-box;
+}
+.inputs button {
+  background-color: rgb(149, 243, 149);
+  padding: 8px;
+  width: 80px;
+  border: 2px solid green;
+  border-radius: 3px;
+  font-size: 17px;
+  color: rgb(13, 131, 13);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.7;
+}
+.inputs button:hover {
+  opacity: 0.8;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modalContent {
+  background-color: rgb(209, 204, 204);
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+  width: 750px;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.back {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3;
+}
+.back:hover {
+  opacity: 0.8;
+}

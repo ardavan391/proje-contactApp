@@ -1,0 +1,46 @@
+.card {
+  background: #ffffff;
+  padding: 22px;
+  margin: 15px auto;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(80, 60, 120, 0.08);
+  border: 1px solid #eeeaf4;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(80, 60, 120, 0.15);
+}
+
+.card h4 {
+  color: #393044;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.card button {
+  border: none;
+  padding: 9px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin: 8px 5px 0 0;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.edit {
+  background: #eee7ff;
+  color: #7654c8;
+}
+
+.delete {
+  background: #ffe8e9;
+  color: #d94c59;
+}
+
+.card button:hover {
+  opacity: 0.8;
+}

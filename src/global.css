@@ -1,0 +1,12 @@
+* {
+  margin: 20px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  direction: rtl;
+}
+body {
+  margin: 0;
+  background-color: rgb(226, 207, 207);
+}
