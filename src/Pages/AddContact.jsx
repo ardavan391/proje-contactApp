@@ -1,14 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import ContactContext from "../context/ContactContext";
+
 import { v4 } from "uuid";
 import styles from "./AddContact.module.css";
 
-function AddContact({
-  setPage,
-  saveContact,
-  editContact,
-  updateContact,
-  setEditContact,
-}) {
+function AddContact({ setPage, editContact, setEditContact }) {
   const [contact, setContact] = useState({
     id: "",
     name: "",
@@ -35,7 +31,9 @@ function AddContact({
     }));
   };
 
-  const addContact = () => {
+  const { addContact, updateContact } = useContext(ContactContext);
+
+  const submitContact = async () => {
     if (
       !contact.name.trim() ||
       !contact.email.trim() ||
@@ -49,16 +47,17 @@ function AddContact({
     setAlert("");
 
     if (editContact) {
-      updateContact(contact);
+      await updateContact(contact);
     } else {
       const newContact = {
         ...contact,
         id: v4(),
       };
 
-      saveContact(newContact);
+      await addContact(newContact);
     }
-
+    setEditContact(null);
+    setPage("home");
     setShowModal(false);
   };
 
@@ -129,7 +128,7 @@ function AddContact({
               </h4>
 
               <div className={styles.buttons}>
-                <button onClick={addContact}>تأیید</button>
+                <button onClick={submitContact}>تأیید</button>
 
                 <button onClick={() => setShowModal(false)}>انصراف</button>
               </div>

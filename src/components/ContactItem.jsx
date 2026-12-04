@@ -1,13 +1,12 @@
 import styles from "./ContactItem.module.css";
 
-function ContactItem({
-  data,
-  deleteHandler,
-  editHandler,
-  selectionMode,
-  selected,
-  toggleSelection,
-}) {
+import { useContext } from "react";
+import ContactContext from "../context/ContactContext";
+
+function ContactItem({ data, editHandler, selected }) {
+  const { deleteContact, selectionMode, toggleSelection } =
+    useContext(ContactContext);
+
   return (
     <div className={styles.card}>
       {selectionMode && (
@@ -22,7 +21,7 @@ function ContactItem({
       <h4>{data.job}</h4>
       <h4>{data.phone}</h4>
 
-      <button className={styles.delete} onClick={() => deleteHandler(data.id)}>
+      <button className={styles.delete} onClick={() => deleteContact(data.id)}>
         حذف
       </button>
 

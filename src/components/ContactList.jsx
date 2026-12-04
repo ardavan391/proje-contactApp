@@ -1,16 +1,15 @@
 import ContactItem from "./ContactItem";
 
-function ContactList({
-  contacts,
-  deleteHandler,
-  search,
-  editHandler,
-  selectionMode,
-  selectedIds,
-  toggleSelection,
-}) {
+import { useContext } from "react";
+import ContactContext from "../context/ContactContext";
+
+function ContactList({ editHandler }) {
+  const { contacts, search, selectionMode, selectedIds, toggleSelection } =
+    useContext(ContactContext);
   const filteredContacts = contacts.filter((contact) => {
     const value = search.toLowerCase().trim();
+
+    const { contacts } = useContext(ContactContext);
 
     return (
       contact.name.toLowerCase().includes(value) ||
@@ -27,7 +26,6 @@ function ContactList({
           <ContactItem
             key={contact.id}
             data={contact}
-            deleteHandler={deleteHandler}
             editHandler={editHandler}
             selectionMode={selectionMode}
             selected={selectedIds.includes(contact.id)}

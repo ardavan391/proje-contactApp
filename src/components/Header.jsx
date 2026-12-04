@@ -1,12 +1,11 @@
 import styles from "./Header.module.css";
 
-function Header({
-  setPage,
-  search,
-  setSearch,
-  selectionMode,
-  bulkDeleteHandler,
-}) {
+import { useContext } from "react";
+import ContactContext from "../context/ContactContext";
+
+function Header({ setPage }) {
+  const { search, setSearch, selectionMode, bulkDeleteHandler } =
+    useContext(ContactContext);
   return (
     <div>
       <div className={styles.header}>
