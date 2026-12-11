@@ -9,8 +9,6 @@ function ContactList({ editHandler }) {
   const filteredContacts = contacts.filter((contact) => {
     const value = search.toLowerCase().trim();
 
-    const { contacts } = useContext(ContactContext);
-
     return (
       contact.name.toLowerCase().includes(value) ||
       contact.email.toLowerCase().includes(value) ||

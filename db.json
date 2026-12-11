@@ -1,12 +1,4 @@
 {
-  "contacts": [
-    {
-      "id": "Bk_Ex6yfxJE",
-      "name": "اردوان",
-      "email": "ahmadi1389ard@gmail.com",
-      "job": "",
-      "phone": "33343443"
-    }
-  ],
+  "contacts": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

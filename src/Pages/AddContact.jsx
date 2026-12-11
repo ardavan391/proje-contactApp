@@ -1,64 +1,97 @@
 import { useState, useEffect, useContext } from "react";
 import ContactContext from "../context/ContactContext";
+import FormInput from "./FormInput";
+
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 import { v4 } from "uuid";
 import styles from "./AddContact.module.css";
 
+const contactSchema = yup.object({
+  name: yup
+    .string()
+    .trim()
+    .min(2, "نام باید حداقل ۲ کاراکتر باشد")
+    .required("وارد کردن نام الزامی است"),
+
+  email: yup
+    .string()
+    .trim()
+    .email("ایمیل معتبر نیست")
+    .required("وارد کردن ایمیل الزامی است"),
+
+  job: yup.string().trim(),
+
+  phone: yup
+    .string()
+    .trim()
+    .required("وارد کردن شماره تلفن الزامی است")
+    .matches(/^09\d{9}$/, {
+      message: "شماره تلفن معتبر نیست",
+      excludeEmptyString: true,
+    }),
+});
+
 function AddContact({ setPage, editContact, setEditContact }) {
-  const [contact, setContact] = useState({
-    id: "",
-    name: "",
-    email: "",
-    job: "",
-    phone: "",
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(contactSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      job: "",
+      phone: "",
+    },
   });
 
   const [showModal, setShowModal] = useState(false);
-  const [alert, setAlert] = useState("");
+
+  const openModal = handleSubmit(() => {
+    setShowModal(true);
+  });
 
   useEffect(() => {
     if (editContact) {
-      setContact(editContact);
+      reset(editContact);
+    } else {
+      reset({
+        name: "",
+        email: "",
+        job: "",
+        phone: "",
+      });
     }
-  }, [editContact]);
-
-  const changeHandler = (event) => {
-    const { name, value } = event.target;
-
-    setContact((prevContact) => ({
-      ...prevContact,
-      [name]: value,
-    }));
-  };
+  }, [editContact, reset]);
 
   const { addContact, updateContact } = useContext(ContactContext);
 
-  const submitContact = async () => {
-    if (
-      !contact.name.trim() ||
-      !contact.email.trim() ||
-      !contact.phone.trim()
-    ) {
-      setAlert("لطفا فیلدهای ضروری را پر کنید");
+  const submitContact = async (data) => {
+    try {
+      if (editContact) {
+        await updateContact({
+          ...data,
+          id: editContact.id,
+        });
+      } else {
+        await addContact({
+          ...data,
+          id: v4(),
+        });
+      }
+
+      setEditContact(null);
+      setPage("home");
       setShowModal(false);
-      return;
+      reset();
+    } catch (error) {
+      console.error("خطا در ثبت مخاطب:", error);
     }
-
-    setAlert("");
-
-    if (editContact) {
-      await updateContact(contact);
-    } else {
-      const newContact = {
-        ...contact,
-        id: v4(),
-      };
-
-      await addContact(newContact);
-    }
-    setEditContact(null);
-    setPage("home");
-    setShowModal(false);
   };
 
   return (
@@ -75,49 +108,44 @@ function AddContact({ setPage, editContact, setEditContact }) {
 
       <div className={styles.inputs}>
         <div className={styles.input}>
-          <h4>نام و نام خانوادگی:</h4>
-          <input
-            type="text"
+          <FormInput
+            label="نام و نام خانوادگی:"
             name="name"
-            value={contact.name}
-            onChange={changeHandler}
-          />
-        </div>
-
-        <div className={styles.input}>
-          <h4>ایمیل:</h4>
-          <input
-            type="email"
-            name="email"
-            value={contact.email}
-            onChange={changeHandler}
-          />
-        </div>
-
-        <div className={styles.input}>
-          <h4>شغل:</h4>
-          <input
             type="text"
-            name="job"
-            value={contact.job}
-            onChange={changeHandler}
+            register={register}
+            error={errors.name}
           />
         </div>
-
         <div className={styles.input}>
-          <h4>تلفن همراه:</h4>
-          <input
-            type="number"
-            name="phone"
-            value={contact.phone}
-            onChange={changeHandler}
+          <FormInput
+            label="ایمیل:"
+            name="email"
+            type="email"
+            register={register}
+            error={errors.email}
           />
         </div>
-
-        <button onClick={() => setShowModal(true)}>
+        <div className={styles.input}>
+          <FormInput
+            label="شغل:"
+            name="job"
+            type="text"
+            register={register}
+            error={errors.job}
+          />
+        </div>
+        <div className={styles.input}>
+          <FormInput
+            label="تلفن همراه:"
+            name="phone"
+            type="tel"
+            register={register}
+            error={errors.phone}
+          />
+        </div>
+        <button onClick={openModal}>
           {editContact ? "ذخیره تغییرات" : "افزودن"}
         </button>
-
         {showModal && (
           <div className={styles.modal}>
             <div className={styles.modalContent}>
@@ -128,15 +156,19 @@ function AddContact({ setPage, editContact, setEditContact }) {
               </h4>
 
               <div className={styles.buttons}>
-                <button onClick={submitContact}>تأیید</button>
+                <button
+                  onClick={handleSubmit(submitContact, () =>
+                    setShowModal(false),
+                  )}
+                >
+                  تأیید
+                </button>
 
                 <button onClick={() => setShowModal(false)}>انصراف</button>
               </div>
             </div>
           </div>
         )}
-
-        {alert && <p>{alert}</p>}
       </div>
     </>
   );

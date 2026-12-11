@@ -4,12 +4,6 @@ import api from "../services/api";
 const ContactContext = createContext();
 
 export function ContactProvider({ children }) {
-  // const [contacts, setContacts] = useState(() => {
-  //   const savedContacts = localStorage.getItem("contacts");
-
-  //   return savedContacts ? JSON.parse(savedContacts) : [];
-  // });
-
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -60,8 +54,11 @@ export function ContactProvider({ children }) {
           contact.id === updatedContact.id ? response.data : contact,
         ),
       );
+
+      return true;
     } catch (error) {
       console.log(error);
+      throw error;
     }
   };
 
@@ -70,8 +67,11 @@ export function ContactProvider({ children }) {
       const response = await api.post("/contacts", newContact);
 
       setContacts((prevContacts) => [...prevContacts, response.data]);
+
+      return true;
     } catch (error) {
       console.log(error);
+      throw error;
     }
   };
 
